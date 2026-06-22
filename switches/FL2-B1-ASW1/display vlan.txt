@@ -1,0 +1,8 @@
+VLAN ID   Type            Status          MAC Learning
+----------------------------------------------------------
+1         common          enable          enable
+24        common          enable          enable
+26        common          enable          enable
+27        common          enable          enable
+
+Total vlan displayed = 4

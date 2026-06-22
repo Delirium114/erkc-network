@@ -1,0 +1,5 @@
+коммутатор Huawei Quidway S2326TP-EI
+IP: 172.19.24.7
+login: admin
+pass: admin
+hostname: FL2-B1-ASW1

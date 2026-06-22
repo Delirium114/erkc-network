@@ -1,0 +1,13 @@
+SNR-S2960-24G Device, Compiled on May 16 22:19:41 2013
+  sysLocation Ak.Vonsovskogo str. 1-118, Ekaterinburg, Russia
+  CPU Mac f8:f0:82:10:a0:d9
+  Vlan MAC f8:f0:82:10:a0:d8
+  SoftWare Version 7.0.3.1(R0058.0002)
+  BootRom Version 7.1.3
+  HardWare Version 1.0.2
+  CPLD Version 1.2
+  Serial No.:SW011510E110000078
+  Copyright (C) 2013 NAG LLC
+  All rights reserved
+  Last reboot is cold reset.
+  Uptime is 0 weeks, 0 days, 1 hours, 26 minutes

@@ -1,0 +1,208 @@
+#
+ sysname FL2-B1-ASW1
+#
+ vlan batch 1 24 26 to 27
+#
+ bpdu enable
+#
+ cluster enable
+ ntdp enable
+ ntdp hop 16
+ ndp enable
+#
+ voice-vlan mac-address 0001-e300-0000 mask ffff-ff00-0000 description Simens phone
+ voice-vlan mac-address 0003-6b00-0000 mask ffff-ff00-0000 description Cisco phone
+ voice-vlan mac-address 0004-0d00-0000 mask ffff-ff00-0000 description Avaya phone
+ voice-vlan mac-address 0060-b900-0000 mask ffff-ff00-0000 description Philips/NEC phone
+ voice-vlan mac-address 00d0-1e00-0000 mask ffff-ff00-0000 description Pingtel phone
+ voice-vlan mac-address 00e0-7500-0000 mask ffff-ff00-0000 description Polycom phone
+ voice-vlan mac-address 00e0-bb00-0000 mask ffff-ff00-0000 description 3com phone
+#
+vlan 24
+ description MGMN
+#
+interface Vlanif24
+ ip address 172.19.24.7 255.255.255.0
+#
+interface Ethernet0/0/1
+ port link-type access
+ port default vlan 27
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/2
+ port link-type access
+ port default vlan 27
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/3
+ port link-type access
+ port default vlan 27
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/4
+ port link-type access
+ port default vlan 27
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/5
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/6
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/7
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/8
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/9
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/10
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/11
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/12
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/13
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/14
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/15
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/16
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/17
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/18
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/19
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/20
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/21
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/22
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/23
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface Ethernet0/0/24
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface GigabitEthernet0/0/1
+ description ==ADMIN==
+ port link-type access
+ port default vlan 26
+ ntdp enable
+ ndp enable
+#
+interface GigabitEthernet0/0/2
+ description ==FL0-R2-ASW1==
+ port link-type trunk
+ port trunk allow-pass vlan 24 26 to 27
+ ntdp enable
+ ndp enable
+#
+interface NULL0
+#
+aaa
+ local-user admin password cipher .]@USE=B,53Q=^Q`MAF4<1!!
+ local-user admin service-type telnet
+ local-user admin level 15
+ local-user admin ftp-directory flash:
+ authentication-scheme default
+ #
+ authorization-scheme default
+ #
+ accounting-scheme default
+ #
+ domain default
+ #
+#
+ ip route-static 0.0.0.0 0.0.0.0 172.19.24.1
+#
+user-interface con 0
+user-interface vty 0 4
+ authentication-mode aaa
+ user privilege level 15
+#
+return

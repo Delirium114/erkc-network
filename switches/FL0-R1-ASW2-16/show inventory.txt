@@ -1,0 +1,8 @@
+NAME: "1", DESCR: "WS-C3750X-48P"
+PID: WS-C3750X-48PF-S  , VID: V06  , SN: FDO1820P2MF
+
+NAME: "Switch 1 - Power Supply 0", DESCR: "FRU Power Supply"
+PID: C3KX-PWR-1100WAC  , VID: V02  , SN: LIT18040A92
+
+NAME: "Switch 1 - FRULink Slot 1 - FRULink Module", DESCR: "FRULink 10G ST Module"
+PID: C3KX-NM-10G       , VID: V01  , SN: FDO17220GGE

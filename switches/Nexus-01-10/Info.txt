@@ -1,0 +1,5 @@
+коммутатор Cisco Nexus N3K-C3064PQ-10GX
+IP: 172.19.24.10
+login: admin
+pass: 12345Qaz
+hostname: Nexus-01

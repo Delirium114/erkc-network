@@ -1,0 +1,152 @@
+!
+no service password-encryption
+!
+hostname FL3-B1-ASW1
+sysLocation Ak.Vonsovskogo str. 1-118, Ekaterinburg, Russia
+sysContact support@nag.ru
+!
+username admin privilege 15 password 0 admin
+!
+authentication line console login local
+!
+!
+!
+!
+web language english
+!
+!
+!
+!
+lldp enable
+!
+!
+!
+!
+!
+vlan 1;24-25;28-30
+!
+vlan 26
+ name LAN
+!
+vlan 27
+ name Wi-Fi
+!
+Interface Ethernet1/1
+ description =Wi-Fi=
+ switchport access vlan 27
+!
+Interface Ethernet1/2
+ description =Wi-Fi=
+ switchport access vlan 27
+!
+Interface Ethernet1/3
+ description =Wi-Fi=
+ switchport access vlan 27
+!
+Interface Ethernet1/4
+ description =Wi-Fi=
+ switchport access vlan 27
+!
+Interface Ethernet1/5
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/6
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/7
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/8
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/9
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/10
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/11
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/12
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/13
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/14
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/15
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/16
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/17
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/18
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/19
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/20
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/21
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/22
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/23
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/24
+ description LAN
+ switchport access vlan 26
+!
+Interface Ethernet1/25
+ media-type copper
+ description ==UP-LINK==
+ switchport mode trunk
+ switchport trunk allowed vlan 24-30
+!
+Interface Ethernet1/26
+ media-type copper
+ switchport access vlan 25
+!
+Interface Ethernet1/27
+ media-type copper
+ description admin
+ switchport access vlan 26
+!
+Interface Ethernet1/28
+!
+interface Vlan24
+ ip address 172.19.24.5 255.255.255.0
+!
+no login
+!
+end

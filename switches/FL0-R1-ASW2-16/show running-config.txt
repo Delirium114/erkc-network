@@ -1,0 +1,474 @@
+Current configuration : 12816 bytes
+!
+version 12.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname FL0-R1-ASW2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+username admin privilege 15 secret 5 $1$6EhE$6Flqdf638RtE85mbbEyqJ1
+!
+!
+no aaa new-model
+switch 1 provision ws-c3750x-48p
+system mtu routing 1500
+!
+!
+no ip domain-lookup
+ip domain-name erkc-grozny.local
+!
+!
+crypto pki trustpoint TP-self-signed-461591936
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-461591936
+ revocation-check none
+ rsakeypair TP-self-signed-461591936
+!
+!
+crypto pki certificate chain TP-self-signed-461591936
+ certificate self-signed 01
+  30820253 308201BC A0030201 02020101 300D0609 2A864886 F70D0101 04050030
+  30312E30 2C060355 04031325 494F532D 53656C66 2D536967 6E65642D 43657274
+  69666963 6174652D 34363135 39313933 36301E17 0D393330 33303130 30303131
+  395A170D 32303031 30313030 30303030 5A303031 2E302C06 03550403 1325494F
+  532D5365 6C662D53 69676E65 642D4365 72746966 69636174 652D3436 31353931
+  39333630 819F300D 06092A86 4886F70D 01010105 0003818D 00308189 02818100
+  C4579A92 780A9EAC 9C3D8201 EE0BDA8C 26CA850C 8B502378 7FFFBD26 4B4960C8
+  7FA7B7B3 B39DE1D2 C1EF787E 4F1FF8E9 7956DE29 556A4EBC 813A272E CCEB0AF4
+  FAF4EB4A AC062C41 96B33E87 DD2D03A2 15A75252 6DEBD57D 3F103146 256F6F4E
+  15B45446 6EEF4CC6 43718670 53EBC98E 63771550 74FC4486 AE355E84 E21727C3
+  02030100 01A37D30 7B300F06 03551D13 0101FF04 05300301 01FF3028 0603551D
+  11042130 1F821D46 4C302D52 312D4153 57312E65 726B632D 67726F7A 6E792E6C
+  6F63616C 301F0603 551D2304 18301680 14B3282A E4DCDCDA B22CBEC9 1464BF1E
+  9175C4C8 BE301D06 03551D0E 04160414 B3282AE4 DCDCDAB2 2CBEC914 64BF1E91
+  75C4C8BE 300D0609 2A864886 F70D0101 04050003 8181001D 3C908B8A 564C70D6
+  3F633AA9 749433FF 9F8857FA 69D13881 EA294333 E4A25CDF 7430DC69 1AB35410
+  56FD37CF 9F691131 13832AEC 9D824B72 A0B85609 BC105965 825ADB3D 99816162
+  65A091D6 AC26AE48 FBE12997 DD471045 FA54A09A 0CC6E0F4 0695A8A2 50C9883C
+  53B8D88B ED30E83A 48C065D1 C65456B6 BEBB23F1 33D373
+  quit
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+!
+!
+!
+vlan internal allocation policy ascending
+!
+ip ssh version 2
+lldp run
+!
+!
+interface Port-channel1
+ description ==TO-NEXUS-02==
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 24-30
+ switchport mode trunk
+!
+interface FastEthernet0
+ no ip address
+!
+interface GigabitEthernet1/0/1
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/2
+ switchport access vlan 25
+ switchport mode access
+!
+interface GigabitEthernet1/0/3
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/4
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/5
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/6
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/7
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/8
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/9
+ description =To-Floor-2-Rezerv=
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 24-30
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/10
+ description ===Wi-Fi-podval===
+ switchport access vlan 27
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/11
+ description ==FL3-B1-ASW1==
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 24-30
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/12
+ description =TO-FLOOR-2=
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 24-30
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/13
+ description =Cash=
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/14
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/15
+ description =Cash=
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/16
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/17
+ description *** Cash PC ***
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/18
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/19
+ description *** Cash PC ***
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/20
+ description =Cash=
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/21
+ description *** Cash PC ***
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/22
+ description *** Cash PC ***
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/23
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/24
+ description ===Wi-Fi-senior-cashier===
+ switchport access vlan 27
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/25
+ description --New-PC--
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/26
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/27
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/28
+ description *** Cenior cashier ***
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/29
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/30
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/31
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/32
+ description -cassa-svet-
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/33
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/34
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/35
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/36
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/37
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/38
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/39
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/40
+ switchport access vlan 26
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/41
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/42
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/43
+ description -Testing-int--
+ switchport access vlan 27
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/44
+ description ===TESTING===
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 24-30
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/45
+ switchport access vlan 25
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet1/0/46
+ description ==VCE-TREDIT==
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 30
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/47
+ description ==TREDIT-4F==
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/48
+ description ==SW1-C3750==
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 24,26,27
+ switchport mode trunk
+!
+interface GigabitEthernet1/1/1
+!
+interface GigabitEthernet1/1/2
+!
+interface GigabitEthernet1/1/3
+!
+interface GigabitEthernet1/1/4
+!
+interface TenGigabitEthernet1/1/1
+ description TO-NEXUS-01
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 24-30
+ switchport mode trunk
+ channel-protocol lacp
+ channel-group 1 mode active
+!
+interface TenGigabitEthernet1/1/2
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan24
+ ip address 172.19.24.16 255.255.255.0
+!
+interface Vlan26
+ ip address 172.19.26.16 255.255.255.0
+!
+interface Vlan27
+ ip address 172.19.27.16 255.255.255.0
+!
+ip default-gateway 172.19.24.1
+ip classless
+ip http server
+ip http authentication local
+ip http secure-server
+!
+ip sla enable reaction-alerts
+snmp-server group MONITOR_GRP v3 priv read MONITOR
+snmp-server view MONITOR iso included
+snmp-server enable traps snmp authentication linkdown linkup coldstart warmstart
+snmp-server enable traps transceiver all
+snmp-server enable traps tty
+snmp-server enable traps eigrp
+snmp-server enable traps ospf state-change
+snmp-server enable traps ospf errors
+snmp-server enable traps ospf retransmit
+snmp-server enable traps ospf lsa
+snmp-server enable traps ospf cisco-specific state-change nssa-trans-change
+snmp-server enable traps ospf cisco-specific state-change shamlink interface-old
+snmp-server enable traps ospf cisco-specific state-change shamlink neighbor
+snmp-server enable traps ospf cisco-specific errors
+snmp-server enable traps ospf cisco-specific retransmit
+snmp-server enable traps ospf cisco-specific lsa
+snmp-server enable traps license
+snmp-server enable traps auth-framework sec-violation
+snmp-server enable traps cef resource-failure peer-state-change peer-fib-state-change inconsistency
+snmp-server enable traps cluster
+snmp-server enable traps config-copy
+snmp-server enable traps config
+snmp-server enable traps config-ctid
+snmp-server enable traps dot1x auth-fail-vlan guest-vlan no-auth-fail-vlan no-guest-vlan
+snmp-server enable traps energywise
+snmp-server enable traps fru-ctrl
+snmp-server enable traps entity
+snmp-server enable traps event-manager
+snmp-server enable traps hsrp
+snmp-server enable traps ipmulticast
+snmp-server enable traps power-ethernet group 1-9
+snmp-server enable traps power-ethernet police
+snmp-server enable traps pim neighbor-change rp-mapping-change invalid-pim-message
+snmp-server enable traps cpu threshold
+snmp-server enable traps rtr
+snmp-server enable traps vstack
+snmp-server enable traps bridge newroot topologychange
+snmp-server enable traps stpx inconsistency root-inconsistency loop-inconsistency
+snmp-server enable traps syslog
+snmp-server enable traps vtp
+snmp-server enable traps vlancreate
+snmp-server enable traps vlandelete
+snmp-server enable traps flash insertion removal
+snmp-server enable traps port-security
+snmp-server enable traps envmon fan shutdown supply temperature status
+snmp-server enable traps stackwise
+snmp-server enable traps errdisable
+snmp-server enable traps mac-notification change move threshold
+snmp-server enable traps vlan-membership
+!
+!
+line con 0
+ exec-timeout 30 0
+ logging synchronous
+line vty 0 4
+ login local
+ transport input telnet ssh
+line vty 5 15
+ login local
+ transport input telnet ssh
+!
+end

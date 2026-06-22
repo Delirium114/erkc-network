@@ -1,0 +1,5 @@
+коммутатор Cisco Catalyst WS-C3750X-48PF-S
+IP: 172.19.24.16
+login: admin
+pass: 12345Qaz
+hostname: FL0-R1-ASW2

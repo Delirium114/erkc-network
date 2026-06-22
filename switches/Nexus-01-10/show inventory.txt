@@ -1,0 +1,13 @@
+PID: N3K-C3064PQ-10GX  , VID: V01 , SN: FOC1825R2A3
+
+NAME: "Module 1", DESCR: "48x10GE + 4x40G Supervisor"
+PID: N3K-C3064PQ-10GX  , VID: V01 , SN: FOC1825150Z
+
+NAME: "Fan 1", DESCR: "Chassis fan module"
+PID: N3K-C3064-FAN-B   , VID: N/A , SN: N/A
+
+NAME: "Power supply 1", DESCR: "AC power supply"
+PID: N2200-PAC-400W-B  , VID: V02 , SN: LIT18130AN5
+
+NAME: "Power supply 2", DESCR: "AC power supply"
+PID: N2200-PAC-400W-B  , VID: V02 , SN: LIT18130AH9
